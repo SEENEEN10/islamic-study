@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الجدول الأسبوعي للدروس العلمية الشرعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2C5F2D;
+      --secondary: #97BC62;
+      --accent: #DAA520;
+      --dark: #1A1A1A;
+      --light: #F5F5F5;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #F5F5F5;
+      color: #333;
+      min-height: 100vh;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 3rem 2rem;
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .logos-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      text-align: center;
+    }
+
+    .logo-image {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 0 auto 0.5rem;
+      display: block;
+    }
+
+    .logo-placeholder {
+      display: none;
+    }
+
+    .logo-label {
+      font-size: 0.9rem;
+      color: #666;
+      font-weight: 600;
+    }
+
+    .mosque-logo {
+      display: none;
+    }
+
+    .mosque-name {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      color: var(--dark);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      margin-top: 1rem;
+      font-weight: 400;
+    }
+
+    .divider {
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      margin: 1.5rem auto;
+      border-radius: 10px;
+    }
+
+    /* Schedule Cards */
+    .schedule-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .schedule-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border-right: 5px solid var(--primary);
+    }
+
+    .schedule-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px solid var(--light);
+    }
+
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      flex: 1;
+    }
+
+    .card-title h2 {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+      margin-bottom: 0;
+      font-weight: 700;
+    }
+
+    .card-details {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.8rem;
+      background: var(--light);
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .detail-row:hover {
+      background: #E8E8E8;
+      transform: translateX(-3px);
+    }
+
+    .detail-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .detail-content {
+      flex: 1;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 0.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-size: 1.1rem;
+      color: var(--dark);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .room-number {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      direction: ltr;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: var(--white);
+      border-radius: 16px;
+      margin-top: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    footer p {
+      color: #666;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .quote {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      color: var(--primary);
+      font-style: italic;
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: var(--light);
+      border-radius: 12px;
+      border-right: 4px solid var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      header {
+        padding: 2rem 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .schedule-card {
+        padding: 1.5rem;
+      }
+
+      .card-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .detail-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .schedule-card:nth-child(1) { animation-delay: 0.1s; }
+    .schedule-card:nth-child(2) { animation-delay: 0.2s; }
+    .schedule-card:nth-child(3) { animation-delay: 0.3s; }
+    .schedule-card:nth-child(4) { animation-delay: 0.4s; }
+    .schedule-card:nth-child(5) { animation-delay: 0.5s; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="fade-in">
+      <div class="logos-container">
+        <div class="logo-box">
+          <img src="شعار المسجد.png" alt="شعار جامع خليل بن سبعان" class="logo-image">
+          <div class="logo-label">جامع خليل بن سبعان</div>
+        </div>
+        <div class="logo-box">
+          <img src="شعار الشؤون الاسلامية.png" alt="شعار الشؤون الإسلامية" class="logo-image">
+          <div class="logo-label">الشؤون الإسلامية</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <h1>الجدول الأسبوعي للدروس العلمية الشرعية</h1>
+      <p class="subtitle">طلبُ العِلمِ فريضةٌ على كلِّ مسلمٍ</p>
+    </header>
+
+    <!-- Schedule Grid -->
+    <div class="schedule-grid">
+      
+      <!-- Daily Tafsir -->
+      <div class="schedule-card fade-in">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="fas fa-book-quran"></i>
+          </div>
+          <div class="card-title">
+            <h2>مختصر تفسير ابن كثير</h2>
+          </div>
+        </div>
+        <div class="card-details">
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الأيام</div>
+              <div class="detail-value">الأحد إلى الأربعاء</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الوقت</div>
+              <div class="detail-value">بعد صلاة الفجر</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الكتاب</div>
+              <div class="detail-value">مختصر تفسير ابن كثير لأحمد شاكر</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friday Highlighted -->
+      <div class="schedule-card fade-in">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="fas fa-star-and-crescent"></i>
+          </div>
+          <div class="card-title">
+            <h2>شرح مختصر زاد المعاد</h2>
+          </div>
+        </div>
+        <div class="card-details">
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">اليوم</div>
+              <div class="detail-value">يوم الجمعة</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الوقت</div>
+              <div class="detail-value">بعد صلاة الجمعة</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الكتاب</div>
+              <div class="detail-value">شرح مختصر زاد المعاد للإمام محمد بن عبد الوهاب</div>
+              <span class="room-number">
+                <i class="fas fa-door-open"></i>
+                فسح رقم: 737210
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tuesday -->
+      <div class="schedule-card fade-in">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <div class="card-title">
+            <h2>شرح عمدة الأحكام</h2>
+          </div>
+        </div>
+        <div class="card-details">
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">اليوم</div>
+              <div class="detail-value">الثلاثاء</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الوقت</div>
+              <div class="detail-value">بعد صلاة العشاء</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الكتاب</div>
+              <div class="detail-value">شرح عمدة الأحكام للشيخ عبدالغني المقدسي</div>
+              <span class="room-number">
+                <i class="fas fa-door-open"></i>
+                فسح رقم: 773297
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friday & Saturday -->
+      <div class="schedule-card fade-in">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="card-title">
+            <h2>شرح الداء والدواء</h2>
+          </div>
+        </div>
+        <div class="card-details">
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الأيام</div>
+              <div class="detail-value">الجمعة والسبت</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الوقت</div>
+              <div class="detail-value">بعد صلاة العشاء</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الكتاب</div>
+              <div class="detail-value">شرح كتاب الداء والدواء لابن القيم</div>
+              <span class="room-number">
+                <i class="fas fa-door-open"></i>
+                فسح رقم: 786488
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multiple Days -->
+      <div class="schedule-card fade-in">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="fas fa-hands-praying"></i>
+          </div>
+          <div class="card-title">
+            <h2>شرح منظومة الآداب الشرعية</h2>
+          </div>
+        </div>
+        <div class="card-details">
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الأيام</div>
+              <div class="detail-value">الأحد - الإثنين - الأربعاء - الخميس</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الوقت</div>
+              <div class="detail-value">بعد صلاة العشاء</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="detail-content">
+              <div class="detail-label">الكتاب</div>
+              <div class="detail-value">شرح منظومة الآداب الشرعية للحجاوي</div>
+              <span class="room-number">
+                <i class="fas fa-door-open"></i>
+                فسح رقم: 786490
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="fade-in">
+      <p><i class="fas fa-info-circle"></i> الحضور مفتوح للجميع - نسأل الله أن ينفعنا بما نتعلم</p>
+      <div class="quote">
+        "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ"
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.95rem; color: #999;">
+        © 2025 جامع خليل بن سبعان - جميع الحقوق محفوظة
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
